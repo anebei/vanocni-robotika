@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vánoční dílna informatiky</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0b1830;--night2:#16305a;--cream:#fffaf2;--ink:#1d2a44;--muted:#5d6987;
+  --red:#d93a3a;--red-d:#a92424;--green:#1f8a5b;--green-d:#156a45;--gold:#f5b82e;--gold-d:#d0920c;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:'Nunito',system-ui,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);font-size:18px;line-height:1.45;min-height:100vh;
+  background:radial-gradient(1100px 560px at 50% -10%,#2b5291 0%,transparent 62%),linear-gradient(180deg,var(--night2),var(--night) 75%);
+  background-attachment:fixed;
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.topbar,main,footer{position:relative;z-index:1}
+button{font-family:inherit}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+code{font-family:ui-monospace,Consolas,'Courier New',monospace;background:#fff;border:2px solid #eadfca;border-radius:8px;padding:1px 8px;font-weight:700}
+.muted{color:var(--muted)}
+.center{text-align:center}
+
+/* top bar */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;flex-wrap:wrap;max-width:1220px;margin:0 auto}
+.brand{background:none;border:0;color:#fff;font-weight:900;font-size:1.25rem;cursor:pointer;padding:6px 4px}
+.tb-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px;font-weight:800;font-size:.95rem}
+button.pill{cursor:pointer}
+button.pill:hover{background:rgba(255,255,255,.24)}
+main{max-width:1220px;margin:0 auto;padding:6px 20px 30px}
+footer{color:rgba(255,255,255,.6);text-align:center;font-size:.85rem;padding:0 20px 24px}
+
+/* buttons */
+.btn{font-weight:800;font-size:1.05rem;border:0;border-radius:14px;padding:12px 22px;cursor:pointer;transition:transform .12s,box-shadow .12s;box-shadow:0 4px 0 rgba(0,0,0,.18);color:var(--ink)}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d)}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red-d)}
+.btn.gold{background:var(--gold);color:#3b2a00;box-shadow:0 4px 0 var(--gold-d)}
+.btn.ghost{background:#fff;border:2px solid #e6dece;box-shadow:0 4px 0 #d8d0bf}
+.btn.big{font-size:1.25rem;padding:15px 30px}
+.btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+
+/* home */
+.hero{text-align:center;color:#fff;padding:6px 10px 22px}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);margin:.1em 0 .15em;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.hero p{font-size:1.2rem;max-width:780px;margin:0 auto;opacity:.95}
+.home-grid{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
+@media (max-width:920px){.home-grid{grid-template-columns:1fr}.tree-card{position:static!important;max-width:420px;margin:0 auto}}
+.tree-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:16px 16px 20px;color:#fff;text-align:center;position:sticky;top:12px}
+.tree{width:100%;height:auto;display:block}
+.tree .orn{cursor:pointer}
+.tree .orn:hover circle{stroke:#fff;stroke-width:3}
+.tree .orn.done{animation:swing 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0;animation-delay:var(--d)}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.tree .light{animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.tree .star{fill:#7e8aa6;transition:.4s}
+.tree .star.lit{fill:var(--gold);filter:drop-shadow(0 0 8px #ffd866) drop-shadow(0 0 18px #ffb300);animation:glow 1.5s ease-in-out infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 14px #ffe58a) drop-shadow(0 0 28px #ffb300)}}
+.tree-stats{font-size:1.2rem;margin:8px 0 12px}
+.all-done{background:rgba(245,184,46,.18);border:2px solid var(--gold);border-radius:16px;padding:10px 12px;font-weight:800}
+.topic{background:var(--cream);border-radius:var(--radius);padding:16px 18px 18px;margin-bottom:18px;border-top:8px solid var(--tc);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.topic h2{margin:0 0 12px;font-size:1.3rem;display:flex;gap:10px;align-items:center}
+.topic-emoji{background:var(--tc);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
+.tile{position:relative;text-align:left;background:#fff;border:3px solid #eee4d2;border-radius:18px;padding:14px;cursor:pointer;color:var(--ink);transition:.15s;display:flex;flex-direction:column;gap:3px;font-size:1rem}
+.tile:hover{border-color:var(--tc);transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.12)}
+.t-emoji{font-size:2.3rem;line-height:1.1}
+.t-title{font-weight:900;font-size:1.15rem}
+.t-desc{color:var(--muted);font-size:.95rem;flex:1}
+.t-stars{color:var(--gold);font-size:1.25rem;letter-spacing:2px;text-shadow:0 1px 0 var(--gold-d)}
+.off{color:#ddd5c5;text-shadow:none}
+.tile.done{border-color:var(--tc)}
+.badge{position:absolute;top:10px;right:10px;background:var(--tc);color:#fff;border-radius:999px;font-size:.8rem;font-weight:900;padding:3px 10px}
+
+/* game shell */
+.game{max-width:900px;margin:0 auto}
+.game-head{display:flex;align-items:center;gap:16px;margin:4px 0 14px;flex-wrap:wrap}
+.game-title{display:flex;align-items:center;gap:12px;color:#fff}
+.gt-emoji{font-size:2.3rem;background:var(--tc);width:62px;height:62px;border-radius:18px;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.gt-topic{font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+.game-title h2{margin:0;font-size:1.8rem;font-weight:900}
+.card{background:var(--cream);border-radius:var(--radius);padding:28px;box-shadow:0 14px 40px rgba(0,0,0,.32);border-top:8px solid var(--tc)}
+@media (max-width:600px){.card{padding:18px}.game-title h2{font-size:1.4rem}}
+
+.lead{font-size:1.25rem;font-weight:700;margin-top:0}
+.how{background:#fff;border:2px solid #eee3cf;border-radius:16px;padding:10px 20px;margin:14px 0}
+.how h3{margin:6px 0}
+.how li{margin:7px 0}
+.warn{background:#fff1e0;border:2px solid #f3c58e;border-radius:14px;padding:10px 14px;font-weight:800;margin:12px 0}
+.tip{background:#eef5ff;border:2px solid #c6dbff;border-radius:14px;padding:10px 14px;margin:12px 0}
+.help-box{background:#fff;border:3px solid var(--tc);border-radius:18px;padding:12px 20px;margin:16px auto;text-align:left;max-width:600px}
+.help-box h3{margin:6px 0}
+.help-box li{margin:5px 0}
+.intro .start{display:block;margin:18px auto 0}
+
+/* quiz */
+.progress{height:12px;background:#efe6d4;border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--red),var(--gold),var(--green));transition:width .4s}
+.qmeta{color:var(--muted);font-weight:800;margin:10px 0 4px;font-size:.95rem}
+.qemoji{font-size:3.6rem;text-align:center;line-height:1.2;margin:4px 0}
+.qtext{font-size:1.45rem;font-weight:900;text-align:center;margin:4px 0 6px}
+.qask{text-align:center;color:var(--muted);font-weight:800;margin-bottom:4px}
+.file{font-family:ui-monospace,Consolas,monospace;background:#fff;border:3px solid #e6dcc8;border-radius:14px;padding:6px 16px;display:inline-block}
+.file b{color:var(--red)}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;font-weight:700;font-size:1.1rem;padding:13px 16px;background:#fff;border:3px solid #e8dfcc;border-radius:16px;cursor:pointer;color:var(--ink);transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--tc);transform:translateX(4px)}
+.opt-letter{flex:none;width:34px;height:34px;border-radius:10px;background:var(--tc);color:#fff;display:grid;place-items:center;font-weight:900}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.bin{font-weight:900;font-size:1.15rem;padding:18px 12px;border-radius:18px;border:3px dashed #d4c8b0;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);transition:.12s}
+.bin:hover:not(:disabled){border-color:var(--tc);border-style:solid;transform:translateY(-3px)}
+.bin-emoji{font-size:2.4rem;line-height:1}
+.opt.correct,.bin.correct{background:#e3f6eb;border-color:var(--green);border-style:solid}
+.opt.wrong,.bin.wrong{background:#fde6e6;border-color:var(--red);border-style:solid}
+.opt:disabled,.bin:disabled{cursor:default}
+.feedback{margin-top:16px;border-radius:16px;padding:14px 18px;animation:pop .25s}
+.feedback.good{background:#e3f6eb;border:2px solid #9fd8b8}
+.feedback.bad{background:#fff1e0;border:2px solid #f3c58e}
+.fb-title{font-weight:900;font-size:1.25rem}
+.fb-text{margin:6px 0 12px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+
+/* result */
+.result{text-align:center}
+.big-emoji{font-size:4.5rem;animation:bounce .9s ease-in-out infinite alternate;display:inline-block}
+@keyframes bounce{to{transform:translateY(-10px) rotate(6deg)}}
+.result h2{margin:6px 0;font-size:1.7rem}
+.result-stars{font-size:3rem;color:var(--gold);letter-spacing:6px;text-shadow:0 2px 0 var(--gold-d)}
+.orn-msg{font-weight:900;font-size:1.15rem;color:var(--green)}
+.orn-msg.gold{color:var(--gold-d)}
+
+/* password */
+.pw-label{font-weight:900;font-size:1.2rem;display:block;margin-top:8px}
+.pw-input{font-family:ui-monospace,Consolas,monospace;font-size:1.5rem;width:100%;padding:12px 16px;border-radius:14px;border:3px solid #e2d6bf;margin:8px 0}
+.pw-input:focus{border-color:var(--tc);outline:none}
+.meter{height:22px;background:#efe6d4;border-radius:999px;overflow:hidden}
+.meter-bar{height:100%;width:0;transition:width .3s,background .3s;border-radius:999px}
+.meter-label{font-weight:900;font-size:1.2rem;margin:8px 0}
+.checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px}
+.checks li{background:#fff;border:2px solid #eadfca;border-radius:12px;padding:6px 12px;font-weight:700}
+.checks li.ok{border-color:var(--green);background:#e3f6eb}
+.ck{font-weight:900;display:inline-block;width:20px}
+
+/* binary lights */
+.garland{display:flex;justify-content:center;gap:clamp(8px,3vw,28px);padding:20px 12px 14px;margin:12px 0;background:#13284a;border-radius:20px;position:relative}
+.garland::before{content:'';position:absolute;left:4%;right:4%;top:62px;height:2px;background:#3c5d3f}
+.bulb-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1}
+.bulb-val{font-weight:900;font-size:1.25rem;background:#fff;border-radius:10px;padding:1px 10px;min-width:46px;text-align:center}
+.bulb{width:clamp(50px,10vw,74px);height:clamp(66px,13vw,94px);border-radius:50% 50% 46% 46%/58% 58% 42% 42%;border:0;background:#55627a;cursor:pointer;position:relative;transition:.2s;box-shadow:inset -8px -10px 0 rgba(0,0,0,.15)}
+.bulb::before{content:'';position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:24px;height:14px;background:#9aa5b8;border-radius:4px}
+.bulb.on{background:var(--bc);box-shadow:0 0 26px 8px var(--bc),inset -8px -10px 0 rgba(0,0,0,.12)}
+.bulb:hover:not(:disabled){transform:scale(1.06)}
+.bulb:disabled{cursor:default}
+.bulb-bit{font-family:ui-monospace,Consolas,monospace;font-size:1.7rem;font-weight:900;color:#fff}
+.readout{text-align:center;font-size:1.2rem;margin:8px 0 14px}
+.readout b{font-family:ui-monospace,Consolas,monospace;font-size:1.4rem;background:#fff;padding:2px 10px;border-radius:8px;border:2px solid #eadfca}
+.task{text-align:center;font-size:1.5rem;font-weight:900;margin-top:6px}
+.big-num{display:inline-block;background:var(--red);color:#fff;border-radius:14px;padding:0 16px;font-size:2rem;margin-left:6px}
+.num-row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.num-in{font:inherit;font-size:1.6rem;font-weight:900;width:130px;text-align:center;padding:10px;border-radius:14px;border:3px solid #e2d6bf}
+.example{background:#fff;border:2px solid #eee3cf;border-radius:16px;padding:10px 14px}
+.ex-title{text-align:center;font-weight:800}
+
+/* pixels */
+.pix-wrap{display:flex;justify-content:center;overflow-x:auto;margin:10px 0}
+.pix{border-collapse:separate;border-spacing:4px}
+.pix td.code{font-family:ui-monospace,Consolas,monospace;font-size:1.05rem;padding-right:12px;white-space:nowrap;color:var(--muted)}
+.pix td.code b{color:var(--ink)}
+.pix td.code.ok,.pix td.code.ok b{color:var(--green)}
+.pix td.st{width:28px;font-size:1.2rem;color:var(--green);font-weight:900}
+.cell{width:clamp(28px,6vw,44px);height:clamp(28px,6vw,44px);border-radius:8px;border:2px solid #e2d6bf;background:#fff;cursor:pointer;padding:0;transition:.1s}
+.cell:hover:not(:disabled){border-color:var(--pc)}
+.cell.on{background:var(--pc);border-color:var(--pc)}
+.pix.reveal .cell.on{animation:pulse .6s ease-in-out 2}
+.pix.reveal .cell:not(.on){background:transparent;border-color:transparent}
+@keyframes pulse{50%{transform:scale(1.15)}}
+
+/* robot */
+.robot-row{display:flex;gap:14px;align-items:center;justify-content:center;margin:10px 0 14px}
+.robot{font-size:4rem;line-height:1}
+.robot.thinking{animation:think .5s ease-in-out infinite alternate}
+@keyframes think{to{transform:rotate(-10deg)}}
+.bubble{background:#fff;border:3px solid #e3d8c3;border-radius:18px;padding:12px 16px;font-weight:700;max-width:480px}
+.item-big{font-size:5rem;text-align:center;line-height:1.15}
+.item-name{text-align:center;font-weight:900;font-size:1.3rem}
+.mem-title{text-align:center;font-weight:900;margin-top:16px}
+.memory-list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.mem{background:#fff;border:2px solid #e8dfcc;border-radius:12px;padding:4px 10px;font-weight:800}
+
+/* reindeer */
+.maze{display:grid;gap:5px;justify-content:center;margin:12px auto;background:#d6eaff;padding:10px;border-radius:18px;width:max-content;max-width:100%}
+.mcell{width:clamp(42px,9vw,62px);height:clamp(42px,9vw,62px);border-radius:10px;background:#fff;display:grid;place-items:center;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1}
+.mcell.tree{background:#dff1e6}
+.mcell.here{background:#fff3c4;box-shadow:0 0 0 3px var(--gold) inset}
+.mcell.hit{background:#fde6e6;box-shadow:0 0 0 3px var(--red) inset}
+.cmds{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cmd{font-size:1.8rem;padding:8px 20px}
+.prog-label{font-weight:900;margin-top:12px}
+.program{min-height:62px;background:#fff;border:3px dashed #d9ceb8;border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;align-items:center}
+.chip{background:var(--tc);border-radius:10px;padding:4px 8px;font-size:1.3rem;transition:.15s}
+.chip.active{background:var(--gold);transform:scale(1.2)}
+
+/* pexeso */
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:680px;margin:14px auto}
+.mcard{border:3px solid transparent;border-radius:16px;min-height:112px;padding:8px;cursor:pointer;background:linear-gradient(135deg,#e04848,#b52b2b);color:#fff;font-size:2rem;box-shadow:0 4px 0 #8f1f1f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:transform .15s}
+.mcard:hover{transform:translateY(-3px)}
+.mcard.open{background:#fff;color:var(--ink);border-color:var(--tc);box-shadow:0 4px 0 #ddd;font-size:.98rem;font-weight:800}
+.mcard.matched{background:#e3f6eb;border-color:var(--green)}
+.mcard .me{font-size:1.9rem;display:block;line-height:1.2}
+@media (max-width:560px){.memory{gap:6px}.mcard{min-height:92px;font-size:1.6rem}.mcard.open{font-size:.8rem}}
+
+/* modal + confetti */
+.modal-bg{position:fixed;inset:0;background:rgba(5,12,28,.72);display:grid;place-items:center;z-index:50;padding:20px}
+.modal{background:var(--cream);border-radius:24px;padding:26px;max-width:480px;width:100%;text-align:center;border-top:8px solid var(--red);animation:pop .25s}
+.modal h2{margin:6px 0}
+.modal-emoji{font-size:3.4rem}
+.modal input{font:inherit;font-size:1.3rem;font-weight:800;padding:12px 14px;border-radius:14px;border:3px solid #e2d6bf;width:100%;text-align:center;margin:10px 0}
+.burst{position:fixed;top:-50px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="topbar">
+  <button class="brand" id="homeBtn">🎄 Vánoční dílna informatiky</button>
+  <div class="tb-right">
+    <span class="pill" id="who"></span>
+    <span class="pill" id="starcount"></span>
+    <button class="pill" id="soundBtn"></button>
+    <button class="pill" id="newPlayer">👤 Nový hráč</button>
+  </div>
+</header>
+<main id="app"></main>
+
+<script>
+'use strict';
+/* ---------- pomocné funkce ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('#app');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PRAISE=['Správně! 🎉','Výborně! ⭐','Paráda! 🎄','Přesně tak! ✨','Super! ❄️','Bezva! 🎁'];
+
+const STORE='vanocni-dilna-informatiky-v1';
+let state={name:'',results:{},sound:true};
+try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&typeof s==='object')state=Object.assign(state,s);}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}}
+
+let timers=[];
+function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t;}
+function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+
+/* ---------- zvuky ---------- */
+let actx=null;
+function tone(f,t,d,type='sine',vol=.08){const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+d+.03);}
+function sfx(kind){
+  if(!state.sound)return;
+  try{
+    if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
+    const t=actx.currentTime;
+    if(kind==='ok'){tone(660,t,.12);tone(990,t+.1,.2);}
+    else if(kind==='bad'){tone(240,t,.25,'triangle',.06);tone(200,t+.12,.25,'triangle',.05);}
+    else if(kind==='click'){tone(900,t,.05,'square',.015);}
+    else if(kind==='win'){const E=659,G=784,C=523,D=587;let tt=t;[[E,.15],[E,.15],[E,.3],[E,.15],[E,.15],[E,.3],[E,.15],[G,.15],[C,.22],[D,.08],[E,.45]].forEach(([f,d])=>{tone(f,tt,d*.95,'triangle',.07);tt+=d;});}
+  }catch(e){}
+}
+
+/* ---------- sníh a oslava ---------- */
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){
+  const c=$('#snow'),ctx=c.getContext('2d');let W,H;const flakes=[];
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight;}
+  resize();addEventListener('resize',resize);
+  if(REDUCE)return;
+  const N=Math.min(130,Math.floor(innerWidth/10));
+  for(let i=0;i<N;i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.8,s:Math.random()*.6+.25,w:Math.random()*6});
+  (function step(){
+    ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.85)';
+    for(const f of flakes){f.y+=f.s;f.w+=.012;f.x+=Math.sin(f.w)*.35;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();}
+    requestAnimationFrame(step);
+  })();
+})();
+function burst(n=36){
+  if(REDUCE)return;
+  const sy=['⭐','❄️','✨','🎄','🎁','🌟'];
+  for(let i=0;i<n;i++){const s=document.createElement('div');s.className='burst';s.textContent=pick(sy);s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*2)+'s';s.style.animationDelay=(Math.random()*.6)+'s';s.style.fontSize=(18+Math.random()*22)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),5200);}
+}
+
+/* =====================================================================
+   OBSAH HER
+   ===================================================================== */
+const PC_QUIZ=[
+ {q:'Dopracoval/a jsi na školním počítači. Co uděláš úplně nakonec?',emoji:'🚪',options:['Odhlásím se ze svého účtu','Jen vypnu monitor','Nechám vše otevřené, ať to má další jednodušší','Zavřu jen okno prohlížeče'],a:0,ex:'Když se neodhlásíš, další člověk se dostane k tvým souborům, e‑mailu i účtům. Odhlášení je jako zamknout za sebou dveře.'},
+ {q:'Spolužák zapomněl heslo a prosí tě, ať ho pustíš na svůj účet. Co uděláš?',emoji:'🙋',options:['Nepustím ho. Poradím mu, ať požádá o pomoc paní učitelku','Řeknu mu své heslo, je to kamarád','Přihlásím ho a půjdu si hrát jinam','Napíšu mu heslo na papírek'],a:0,ex:'Na svém účtu pracuješ jen ty – co se na něm stane, jde za tebou. Zapomenuté heslo vyřeší učitel nebo správce.'},
+ {q:'Musíš na chvilku odejít od počítače. Jak ho rychle zamkneš?',emoji:'🔒',options:['Klávesy Windows + L','Klávesy Ctrl + C','Klávesy Alt + Tab','Klávesa Esc'],a:0,ex:'Windows + L počítač okamžitě zamkne. Po návratu se odemkneš svým heslem. (Ctrl + C kopíruje, Alt + Tab přepíná okna.)'},
+ {q:'Píšeš dlouhý referát. Jak nepřijdeš o práci, když se něco pokazí?',emoji:'💾',options:['Budu průběžně ukládat – třeba zkratkou Ctrl + S','Uložím to až úplně na konci','Nebudu ukládat, počítač si to pamatuje sám','Vytisknu každou větu'],a:0,ex:'Ukládej často! Když vypadne proud nebo program spadne, přijdeš jen o to, co jsi napsal/a od posledního uložení.'},
+ {q:'Omylem jsi smazal/a důležitý soubor. Kde ho můžeš ještě najít?',emoji:'🗑️',options:['V Koši','V tiskárně','V monitoru','Nikde, je navždy pryč'],a:0,ex:'Smazané soubory se nejdřív přesunou do Koše. Odtud je můžeš obnovit – dokud se Koš nevysype.'},
+ {q:'Kam ve škole ukládáš svoje práce?',emoji:'📁',options:['Do své složky nebo tam, kam určí učitel','Na plochu, kam se zrovna trefím','Do cizí složky, ať to má spolužák taky','Do Koše, tam je místo'],a:0,ex:'Do své složky (nebo tam, kam řekne učitel) – tam svou práci najdeš a nikdo ti ji omylem nesmaže.'},
+ {q:'Co znamená v menu „Uložit jako…“?',emoji:'📝',options:['Uložit soubor pod novým jménem nebo na jiné místo','Smazat soubor','Vytisknout soubor','Poslat soubor e‑mailem'],a:0,ex:'„Uložit jako“ ti dovolí vybrat nový název a místo. Hodí se, když chceš mít kopii nebo soubor ukládáš poprvé.'},
+ {q:'Na školním počítači zůstal přihlášený cizí účet – třeba e‑mail spolužáka. Co uděláš?',emoji:'👀',options:['Nic nečtu, účet odhlásím a řeknu to učiteli','Přečtu si jeho zprávy','Pošlu z něj vtipný e‑mail','Změním mu heslo'],a:0,ex:'Cizí účet je jako cizí deník – nečteme ho a nic v něm neměníme. Odhlásit a říct dospělému je fér.'},
+ {q:'Proč je dobré dávat souborům jasné názvy, třeba „referat_sobi“?',emoji:'🏷️',options:['Abych soubor rychle našel/našla','Aby byl soubor větší','Aby se sám vytiskl','Nemá to žádný význam'],a:0,ex:'Soubor „dokument1“ nikdo nenajde. Podle jasného názvu poznáš, co v souboru je, i za měsíc.'},
+ {q:'Na obrazovce vyskočí okno: „Vyhrál jsi tablet! Klikni sem!“ Co uděláš?',emoji:'🎁',options:['Nekliknu, okno zavřu a řeknu to učiteli','Hned kliknu, tablet se hodí','Napíšu tam svou adresu','Pošlu odkaz kamarádům'],a:0,ex:'Takové „výhry“ jsou skoro vždy podvod. Chtějí, abys klikl/a na nebezpečný odkaz nebo prozradil/a své údaje.'},
+];
+
+const FILE_BINS=[{label:'Obrázky',emoji:'🖼️'},{label:'Dokumenty',emoji:'📄'},{label:'Hudba',emoji:'🎵'}];
+const EXT_INFO={jpg:'.jpg je obrázek nebo fotka.',png:'.png je obrázek.',gif:'.gif je obrázek – někdy i pohyblivý.',mp3:'.mp3 je hudba nebo zvuk.',wav:'.wav je zvukový soubor.',docx:'.docx je dokument z textového editoru (Word).',txt:'.txt je obyčejný textový soubor.',pptx:'.pptx je prezentace (PowerPoint).',pdf:'.pdf je dokument, který vypadá na každém počítači stejně.',xlsx:'.xlsx je tabulka (Excel).'};
+const FILES=[['stromecek','jpg',0],['koleda','mp3',2],['referat_sobi','docx',1],['vanocni_prani','png',0],['seznam_darku','txt',1],['rolnicky','wav',2],['prezentace_zima','pptx',1],['kresba_soba','gif',0],['zvonecky','mp3',2],['recept_cukrovi','pdf',1]];
+const FILE_EXTRA=[
+ {q:'Soubor jsi přesunul/a do Koše. Je už navždy pryč?',emoji:'🗑️',options:['Ne – dokud se Koš nevysype, můžu ho obnovit','Ano, je pryč navždy','Ano, a smaže se i ze všech ostatních počítačů','Přesune se do tiskárny'],a:0,ex:'Koš je taková „poslední záchrana“. Soubor v něm můžeš pravým tlačítkem myši obnovit.'},
+ {q:'Co se stane, když vysypeš Koš?',emoji:'🧹',options:['Soubory v něm se smažou nadobro','Soubory se vrátí zpátky na plochu','Počítač se vypne','Nic, Koš je jen obrázek'],a:0,ex:'Vysypání Koše soubory smaže natrvalo. Proto se předtím vždy podívej, co v něm je.'},
+ {q:'Jak se jmenuje část názvu souboru za tečkou, třeba „.jpg“?',emoji:'🔎',options:['Přípona','Předpona','Tečkovník','Heslo'],a:0,ex:'Přípona říká, o jaký druh souboru jde a kterým programem se otevře.'},
+ {q:'Chceš mít jistotu, že o důležitou práci nepřijdeš. Co pomůže?',emoji:'🛟',options:['Mít ještě jednu kopii na jiném místě – zálohu','Soubor smazat','Dát mu co nejkratší název','Nic, počítače se nikdy nerozbijí'],a:0,ex:'Záloha je druhá kopie souboru jinde (flashka, cloud). Když se jedna ztratí, máš ještě druhou.'},
+];
+
+const PW_CHECKS=[
+ {t:'Aspoň 12 znaků',f:p=>p.length>=12},
+ {t:'Velké písmeno (A–Z)',f:p=>/\p{Lu}/u.test(p)},
+ {t:'Malé písmeno (a–z)',f:p=>/\p{Ll}/u.test(p)},
+ {t:'Číslice (0–9)',f:p=>/\d/.test(p)},
+ {t:'Zvláštní znak (! ? # _ * …)',f:p=>/[^\p{L}\p{N}\s]/u.test(p)},
+ {t:'Žádné známé slabé heslo ani řada (aaa, 1234)',f:p=>{const l=p.toLowerCase();return p.length>0&&!['heslo','password','123456','qwert','abc123','111111','asdf','admin','iloveyou'].some(w=>l.includes(w))&&!/(.)\1\1/.test(p)&&!/(0123|1234|2345|3456|4567|5678|6789|abcd)/i.test(p);}},
+];
+const PW_PAIRS=[
+ ['anna2015','Snih!Pada_Na_Strechu7','Jméno a rok se dají snadno uhodnout. Dlouhé heslo z vymyšlené věty s čísly a znaky je mnohem silnější.'],
+ ['123456','Kocour.Mnouk#42','„123456“ je jedno z nejpoužívanějších hesel na světě – zloděj ho zkusí úplně první.'],
+ ['heslo','ZelenyStromek!Sviti9','Slovo „heslo“ zkusí každý. Delší a pestřejší heslo je mnohem lepší.'],
+ ['qwertz','SobiSane&Hvezda88','„qwertz“ jsou jen písmena, která jsou na klávesnici vedle sebe. To počítač uhodne za chvilku.'],
+ ['Ab!1','PetZimnichCepic!Na3','„Ab!1“ má sice různé znaky, ale je moc krátké. Délka je u hesla nejdůležitější!'],
+];
+const PW_RULES=[
+ {q:'Komu můžeš prozradit své heslo?',emoji:'🤫',options:['Jen rodičům','Nejlepšímu kamarádovi','Spolužákovi, když hezky poprosí','Komukoli na internetu'],a:0,ex:'Heslo je tajné. Výjimkou jsou jen rodiče, kteří ti s účty pomáhají.'},
+ {q:'Je dobré mít jedno stejné heslo na všechno?',emoji:'🔑',options:['Ne, každý účet má mít jiné heslo','Ano, aspoň si ho zapamatuju','Ano, když je dlouhé'],a:0,ex:'Kdyby zloděj zjistil jedno heslo, dostal by se do všech tvých účtů najednou. Proto: každý účet = jiné heslo.'},
+ {q:'Přijde ti zpráva: „Pošli nám své heslo, jinak ti zrušíme účet!“ Co uděláš?',emoji:'📧',options:['Heslo nepošlu a ukážu zprávu dospělému','Heslo rychle pošlu','Odepíšu, ať mi to napíšou ještě jednou'],a:0,ex:'Žádná slušná firma po tobě heslo nikdy chtít nebude. Takovým podvodným zprávám se říká phishing (čti „fišing“).'},
+];
+
+const SHARE_BINS=[{label:'Můžu sdílet',emoji:'✅'},{label:'Nesdílím',emoji:'⛔'}];
+const SHARE=[
+ {q:'Moje oblíbená barva',emoji:'🎨',a:0,ex:'To je neškodné – nikdo podle toho nezjistí, kdo jsi nebo kde bydlíš.'},
+ {q:'Moje heslo',emoji:'🔐',a:1,ex:'Heslo je tajné! Nesdílí se nikdy a s nikým (jen s rodiči).'},
+ {q:'Adresa, kde bydlím',emoji:'🏠',a:1,ex:'Podle adresy by tě cizí člověk mohl najít. Adresu na internetu nesdílíme.'},
+ {q:'Jakou hru mám nejradši',emoji:'🎮',a:0,ex:'Oblíbená hra je v pohodě – je to tvůj názor, ne tajná informace.'},
+ {q:'Moje telefonní číslo',emoji:'📱',a:1,ex:'Číslo dávej jen lidem, které znáš i ve skutečném životě.'},
+ {q:'Obrázek sněhuláka, kterého jsem nakreslil/a',emoji:'⛄',a:0,ex:'Svou kresbu sdílet můžeš – nic důležitého se z ní o tobě nikdo nedozví.'},
+ {q:'Že celá rodina odjíždí na týden na hory',emoji:'🏔️',a:1,ex:'Tím bys prozradil/a, že je doma prázdno. To se může hodit zlodějům. Fotky z výletu radši až po návratu.'},
+ {q:'Moje přezdívka ve hře',emoji:'🦸',a:0,ex:'Přezdívka je přesně to, co na internet patří – místo skutečného jména.'},
+ {q:'Fotka v tričku s názvem mé školy',emoji:'🏫',a:1,ex:'Podle názvu školy by tě mohl někdo vyhledat. Na takových fotkách si dej pozor.'},
+ {q:'Že mám rád/a psy',emoji:'🐶',a:0,ex:'Co máš rád/a, můžeš klidně napsat – je to neškodné.'},
+ {q:'Kudy chodím každý den ze školy domů',emoji:'🗺️',a:1,ex:'Tvoje každodenní cesta je soukromá. Cizí člověk by tě podle ní mohl najít.'},
+ {q:'Fotka kamaráda – bez jeho svolení',emoji:'📸',a:1,ex:'Fotky jiných lidí sdílej jen s jejich svolením. Mohlo by jim to být nepříjemné.'},
+ {q:'Moje oblíbené vánoční cukroví',emoji:'🍪',a:0,ex:'Mňam! To klidně sdílej.'},
+ {q:'PIN od mobilu',emoji:'🔢',a:1,ex:'PIN je stejně tajný jako heslo. Nikomu ho neprozrazuj.'},
+];
+
+const BULLY_BINS=[{label:'Ano, je to kyberšikana',emoji:'😢'},{label:'Ne, to je v pohodě',emoji:'🙂'}];
+const BULLY_TYPES=[
+ {q:'Někdo posílá spolužákovi každý den urážlivé zprávy.',emoji:'💬',a:0,ex:'Opakované ubližování přes zprávy je kyberšikana – urážení a ponižování.'},
+ {q:'Spolužáci schválně vyhodí Káju ze třídní skupiny a smějí se jí.',emoji:'🚫',a:0,ex:'Schválné vylučování ze skupiny nebo party je také forma kyberšikany.'},
+ {q:'Kamarád ti pošle vtipné video se sobem a oba se tomu smějete.',emoji:'🦌',a:1,ex:'Když se smějete spolu a nikomu to neubližuje, je to obyčejná legrace.'},
+ {q:'Někdo založí falešný profil se jménem spolužačky a píše za ni hlouposti.',emoji:'🎭',a:0,ex:'Vydávat se za někoho jiného je kyberšikana – a může to člověku hodně ublížit.'},
+ {q:'Někdo bez svolení pošle dál trapnou fotku spolužáka.',emoji:'📤',a:0,ex:'Šíření cizích fotek nebo videí, aby se ostatní smáli, je kyberšikana.'},
+ {q:'Ve hře ti spoluhráč napíše: „Dobrá hra, díky!“',emoji:'🎮',a:1,ex:'To je naopak super chování! Takhle to má na internetu vypadat.'},
+ {q:'Někdo ti ve zprávách vyhrožuje, že ti ublíží.',emoji:'⚠️',a:0,ex:'Vyhrožování je vážná věc. Hned to řekni dospělému a zprávy si ulož jako důkaz.'},
+];
+const BULLY_SCEN=[
+ {q:'Ve třídní skupině někdo píše posměšné komentáře o Ondrovi a ostatní přidávají smajlíky 😂. Co uděláš?',emoji:'📱',options:['Nepřidám se, napíšu Ondrovi něco hezkého a řeknu to dospělému','Přidám smajlík, ať nejsem divný/á','Nic, mě se to netýká'],a:0,ex:'I „jen smajlík“ ubližuje. Když se nepřidáš a pomůžeš, ukážeš ostatním, že tohle normální není.'},
+ {q:'Někdo ti začne psát ošklivé zprávy. Co uděláš?',emoji:'😠',options:['Neodpovím, udělám snímek obrazovky, zablokuju ho a řeknu to dospělému','Odepíšu mu ještě ošklivěji','Všechno smažu a nikomu nic neřeknu'],a:0,ex:'Neodpovídej – útočník čeká na reakci. Snímek obrazovky je důkaz. Pak zablokuj a řekni to rodičům nebo učiteli.'},
+ {q:'Kamarádka ti pošle upravenou fotku spolužačky, aby vypadala směšně. Co uděláš?',emoji:'🖼️',options:['Nepošlu ji dál a řeknu kamarádce, že to není fér','Pošlu ji dál, je to vtipné','Dám ji do svého příběhu'],a:0,ex:'Šíření ponižujících fotek je kyberšikana. Řetěz můžeš zastavit právě ty.'},
+ {q:'Spolužák ti potichu řekne: „Někdo mi pořád píše hnusné věci, ale nikomu to neříkej.“ Co uděláš?',emoji:'🤝',options:['Vyslechnu ho a pomůžu mu to říct dospělému, kterému věří','Slíbím, že budu mlčet, a nic neudělám','Řeknu mu, ať si nestěžuje'],a:0,ex:'Tady říct to dospělému není žalování, ale pomoc. Kyberšikana sama od sebe většinou nepřestane.'},
+ {q:'Ve hře tě ostatní pořád vyhazují z týmu a píšou: „S tebou nikdo hrát nebude.“ Co uděláš?',emoji:'🎮',options:['Řeknu to dospělému, hráče zablokuju a nahlásím a budu hrát s někým, kdo je fér','Budu se jim snažit ve všem vyhovět, ať mě vezmou','Budu jim nadávat'],a:0,ex:'Za kyberšikanu nikdy nemůžeš ty. Máš právo se bránit – zablokovat, nahlásit a říct o tom někomu.'},
+];
+const BULLY_HELP=`<div class="help-box" style="--tc:#d93a3a"><h3>🛡️ Když se tě kyberšikana týká</h3><ol><li><b>Neodpovídej</b> tomu, kdo ubližuje.</li><li><b>Ulož důkazy</b> – udělej snímek obrazovky.</li><li><b>Zablokuj</b> ho a <b>nahlas</b>.</li><li><b>Řekni to</b> dospělému, kterému věříš.</li></ol><p>☎️ <b>Linka bezpečí: 116 111</b> – zdarma, nonstop a klidně i anonymně.</p></div>`;
+
+const AI_BINS=[{label:'Používá AI',emoji:'🤖'},{label:'Bez AI',emoji:'⚙️'}];
+const ISAI=[
+ {q:'Hlasový asistent v mobilu, který rozumí, co mu říkáš',emoji:'🗣️',a:0,ex:'Rozumět lidské řeči se počítač naučil z obrovského množství nahrávek. To je AI.'},
+ {q:'Obyčejná kalkulačka',emoji:'🧮',a:1,ex:'Kalkulačka jen přesně počítá podle pevných pravidel. Nic se neučí.'},
+ {q:'Překladač, který přeloží celou větu do angličtiny',emoji:'🌍',a:0,ex:'Moderní překladače se učily z milionů přeložených textů – používají AI.'},
+ {q:'Videa „mohlo by se ti líbit“ na videoportálu',emoji:'📺',a:0,ex:'AI sleduje, co tě baví, a podle toho ti doporučuje další videa.'},
+ {q:'Vypínač na lampičce',emoji:'💡',a:1,ex:'Cvak – svítí, cvak – nesvítí. Žádné učení, žádná AI.'},
+ {q:'Mobil, který se odemkne, když se do něj podíváš',emoji:'📱',a:0,ex:'Rozpoznávání obličeje je typický úkol pro AI.'},
+ {q:'Budík, který zazvoní v 7:00',emoji:'⏰',a:1,ex:'Budík jen čeká na nastavený čas. To zvládne i obyčejný program.'},
+ {q:'Chatbot, se kterým si můžeš psát',emoji:'💬',a:0,ex:'Chatbot je AI, která se naučila psát texty z obrovského množství příkladů.'},
+ {q:'Filtr, který ti na fotce přidá sobí parohy přesně na hlavu',emoji:'🦌',a:0,ex:'Filtr musí poznat, kde máš obličej a hlavu. To mu umožňuje AI.'},
+ {q:'Mikrovlnka s časovačem',emoji:'🍲',a:1,ex:'Mikrovlnka dělá jen to, co nastavíš. Neučí se.'},
+];
+const MYTH_BINS=[{label:'Pravda',emoji:'👍'},{label:'Mýtus',emoji:'👎'}];
+const MYTHS=[
+ {q:'AI se učí z velkého množství příkladů (dat).',emoji:'📚',a:0,ex:'Přesně tak. Aby AI poznala kočku, musí vidět tisíce obrázků koček.'},
+ {q:'AI má vždycky pravdu.',emoji:'💯',a:1,ex:'AI se může mýlit. Proto je dobré důležité věci ověřit i jinde.'},
+ {q:'AI si někdy vymyslí něco, co zní přesvědčivě, ale není to pravda.',emoji:'🎈',a:0,ex:'Ano! Odborníci tomu říkají „halucinace“. AI umí napsat nesmysl úplně sebejistě.'},
+ {q:'Do chatbotu nemám psát své heslo, adresu ani jiné osobní údaje.',emoji:'🔐',a:0,ex:'Správně. I u AI platí stejná pravidla jako všude jinde na internetu.'},
+ {q:'Obrázek nebo video vytvořené AI může vypadat úplně jako skutečné.',emoji:'🖼️',a:0,ex:'Ano, proto u překvapivých fotek a videí přemýšlej, jestli jsou opravdu pravé.'},
+ {q:'Když něco řekne AI, nemusím to už nikde ověřovat.',emoji:'✅',a:1,ex:'Mýtus! Důležité informace vždycky ověř – v knize, u učitele nebo na spolehlivém webu.'},
+ {q:'AI vytvořili lidé a lidé ji také učí.',emoji:'👩‍💻',a:0,ex:'Pravda. AI nevznikla sama – navrhli ji a natrénovali lidé.'},
+ {q:'Když mi AI napíše domácí úkol, naučím se to stejně dobře.',emoji:'📝',a:1,ex:'Mýtus. Učíš se tím, že přemýšlíš sám/sama. AI může pomoct něco vysvětlit, ale myslet musíš ty.'},
+ {q:'Chatbot je ve skutečnosti člověk, který sedí u počítače a odpovídá mi.',emoji:'🧑',a:1,ex:'Mýtus. Chatbot je program – odpovědi vytváří počítač, ne člověk.'},
+ {q:'AI se může naučit chybu, když jí ukážeme špatné příklady.',emoji:'⚠️',a:0,ex:'Pravda! Vyzkoušej si to ve hře „Nauč robota“.'},
+];
+
+const IO_BINS=[{label:'Vstupní zařízení',emoji:'📥'},{label:'Výstupní zařízení',emoji:'📤'}];
+const IO=[
+ {q:'Klávesnice',emoji:'⌨️',a:0,ex:'Klávesnicí posíláš do počítače písmena a příkazy – je vstupní.'},
+ {q:'Myš',emoji:'🖱️',a:0,ex:'Myší počítači říkáš, kam ukazuješ a na co klikáš – vstupní.'},
+ {q:'Mikrofon',emoji:'🎤',a:0,ex:'Mikrofon posílá do počítače tvůj hlas – vstupní.'},
+ {q:'Webkamera',emoji:'📷',a:0,ex:'Kamera posílá do počítače obraz – vstupní.'},
+ {q:'Herní ovladač',emoji:'🎮',a:0,ex:'Ovladačem posíláš do počítače pohyby ve hře – vstupní.'},
+ {q:'Monitor',emoji:'🖥️',a:1,ex:'Monitor ti ukazuje, co počítač dělá – výstupní.'},
+ {q:'Tiskárna',emoji:'🖨️',a:1,ex:'Tiskárna dostane od počítače dokument a vytiskne ho – výstupní.'},
+ {q:'Reproduktory',emoji:'🔊',a:1,ex:'Reproduktory přehrávají zvuk z počítače – výstupní.'},
+ {q:'Sluchátka',emoji:'🎧',a:1,ex:'Ve sluchátkách slyšíš zvuk z počítače – výstupní.'},
+ {q:'Projektor',emoji:'📽️',a:1,ex:'Projektor promítá obraz z počítače na plátno – výstupní.'},
+];
+const IO_EXTRA=[
+ {q:'Která část je „mozek“ počítače, který všechno počítá?',emoji:'🧠',options:['Procesor','Monitor','Reproduktor','Myš'],a:0,ex:'Procesor provádí miliardy výpočtů za sekundu. Je to opravdu „mozek“ počítače.'},
+ {q:'Kam se ukládají soubory, aby tam zůstaly i po vypnutí počítače?',emoji:'💽',options:['Na disk (pevný disk nebo SSD)','Do operační paměti (RAM)','Do procesoru','Do myši'],a:0,ex:'Disk je dlouhodobá paměť počítače – soubory na něm zůstanou i po vypnutí.'},
+ {q:'Co se stane s tím, co je v operační paměti (RAM), když počítač vypneš?',emoji:'⚡',options:['Vymaže se','Zůstane tam navždy','Vytiskne se','Pošle se e‑mailem'],a:0,ex:'RAM je krátkodobá paměť – pamatuje si, s čím počítač právě pracuje. Po vypnutí se vymaže. Proto je důležité ukládat!'},
+ {q:'Dotyková obrazovka tabletu je…',emoji:'📲',options:['vstupní i výstupní zároveň','jen vstupní','jen výstupní','vůbec to není zařízení'],a:0,ex:'Obraz ti ukazuje (výstup) a zároveň poznává, kam se dotýkáš (vstup). Umí obojí!'},
+];
+
+const PICS=[
+ {name:'Vánoční stromeček',emoji:'🎄',color:'#1f8a5b',rows:['00011000','00111100','01111110','00111100','01111110','11111111','00011000','00011000']},
+ {name:'Dárek',emoji:'🎁',color:'#d93a3a',rows:['00100100','00011000','11111111','10011001','11111111','10011001','10011001','11111111']},
+ {name:'Hvězda',emoji:'⭐',color:'#e9a413',rows:['00011000','00011000','11111111','01111110','00111100','01111110','11100111','11000011']},
+];
+
+const LEVELS=[
+ {map:['.....','S...G','.....'],tip:'Saně jsou kousek vpravo. Kolikrát musí sob udělat krok doprava?'},
+ {map:['S.T..','..T..','..T.G','.....'],tip:'Přes stromky 🌲 sob neprojde – musíš je obejít.'},
+ {map:['S..T.','.T.T.','.T...','.TTT.','D...G'],tip:'Nový úkol: sob musí cestou sebrat dárek 🎁 a teprve potom dojít k saním!'},
+ {map:['S.T..','..T.D','..T..','.....','TT.TG'],tip:'Dárek je až nahoře. Vymysli cestu k němu a pak dolů k saním.'},
+ {map:['D.T..G','..T.T.','S...T.','TTT.T.','...D..'],tip:'Mistrovská úroveň: dva dárky! Nejdřív si cestu ukaž prstem na obrazovce.'},
+];
+const DIRS={L:[0,-1,'⬅️','Doleva'],U:[-1,0,'⬆️','Nahoru'],D:[1,0,'⬇️','Dolů'],R:[0,1,'➡️','Doprava']};
+
+const PAIRS=[['💾','Uložit','Ctrl + S'],['🗑️','Koš','Sem putují smazané soubory'],['🔐','Heslo','Tajný klíč k účtu'],['🤖','Umělá inteligence','Učí se z příkladů'],['💡','Bit','Jen 0, nebo 1'],['🧠','Procesor','„Mozek“ počítače'],['🚪','Odhlásit se','Než odejdu od školního PC'],['🖱️','Myš','Vstupní zařízení']];
+
+/* =====================================================================
+   SEZNAM HER
+   ===================================================================== */
+const TOPICS=[
+ {id:'pc',name:'Bezpečně u počítače',color:'#3d7be0',emoji:'🖥️'},
+ {id:'net',name:'Bezpečně na internetu',color:'#d93a3a',emoji:'🌐'},
+ {id:'bin',name:'Dvojková soustava',color:'#e09a12',emoji:'💡'},
+ {id:'ai',name:'Umělá inteligence',color:'#8a4fd6',emoji:'🤖'},
+ {id:'basics',name:'Jak funguje počítač',color:'#1f8a5b',emoji:'⚙️'},
+];
+const GAMES=[
+ {id:'pcquiz',topic:'pc',emoji:'🏫',title:'Školní počítač',desc:'Kvíz o pravidlech u sdíleného počítače',run:quizGame({
+   intro:{lead:'U školního počítače se střídá spousta lidí. Víš, jak se u něj chovat, aby tvoje práce i účty zůstaly v bezpečí?',steps:['Přečti si otázku a klikni na odpověď, která je podle tebe správná.','Hned uvidíš, jestli to bylo dobře, a dozvíš se proč.','Otázek je 10. Hodně štěstí!']},
+   items:PC_QUIZ,
+   summary:`<div class="help-box" style="--tc:#3d7be0"><h3>🖥️ Pravidla u školního počítače</h3><ul><li>Pracuj jen na <b>svém účtu</b> a heslo nikomu neříkej.</li><li><b>Ukládej</b> často (Ctrl + S) do své složky.</li><li>Když odbíháš, <b>zamkni</b> (Windows + L).</li><li>Na konci se vždycky <b>odhlas</b>.</li></ul></div>`})},
+ {id:'files',topic:'pc',emoji:'🗂️',title:'Uklízíme soubory',desc:'Roztřiď soubory do správných složek',run:quizGame({
+   intro:{lead:'Na ploše je pěkný nepořádek! 🙈 Pomoz ho uklidit. Druh souboru poznáš podle <b>přípony</b> – to je ta část názvu za tečkou.',steps:['Uvidíš název souboru. Podívej se na příponu (je červeně).','Klikni na složku, kam soubor patří.','Na konci tě čekají ještě 4 otázky o ukládání a mazání.'],
+     extra:`<div class="tip">💡 <b>Tahák:</b> 🖼️ obrázky: <code>.jpg</code> <code>.png</code> <code>.gif</code> &nbsp; 🎵 hudba: <code>.mp3</code> <code>.wav</code> &nbsp; 📄 dokumenty: <code>.docx</code> <code>.txt</code> <code>.pdf</code> <code>.pptx</code></div>`},
+   bins:FILE_BINS,question:'Do které složky soubor patří?',shuffle:false,label:'Úkol',
+   items:()=>shuffle(FILES.map(([n,e,a])=>({q:`<span class="file">${n}<b>.${e}</b></span>`,a,ex:EXT_INFO[e]}))).concat(FILE_EXTRA)})},
+ {id:'password',topic:'net',emoji:'🔐',title:'Heslo-o-metr',desc:'Vymysli silné heslo a poznej to slabé',run:gamePassword},
+ {id:'share',topic:'net',emoji:'🕵️',title:'Sdílet, nebo ne?',desc:'Co můžeš na internetu prozradit?',run:quizGame({
+   intro:{lead:'Co jednou dáš na internet, už se těžko bere zpátky. Některé informace jsou úplně v pohodě, jiné patří jen tobě a tvé rodině.',steps:['Uvidíš kartičku s informací.','Rozhodni: <b>✅ Můžu sdílet</b>, nebo <b>⛔ Nesdílím</b>?','Kartiček je 14.']},
+   bins:SHARE_BINS,question:'Můžeš to napsat nebo ukázat na internetu?',items:SHARE,label:'Kartička',
+   summary:`<div class="help-box" style="--tc:#d93a3a"><h3>🕵️ Zlaté pravidlo</h3><p>Na internet nedávej nic, podle čeho by tě cizí člověk mohl <b>najít</b> (adresa, škola, cesta domů, telefon) nebo se <b>dostat do tvých účtů</b> (heslo, PIN). Když si nejsi jistý/á, zeptej se rodičů.</p></div>`})},
+ {id:'bully',topic:'net',emoji:'🛡️',title:'Stop kyberšikaně',desc:'Poznej kyberšikanu a víš, co dělat?',run:quizGame({
+   intro:{lead:'Kyberšikana je, když někdo někomu <b>opakovaně ubližuje přes internet nebo mobil</b> – urážkami, posměchem, vyhrožováním, vylučováním ze skupiny, falešným profilem nebo šířením trapných fotek.',steps:['Nejdřív budeš rozhodovat, jestli jde o kyberšikanu.','Pak si vybereš, co uděláš v různých situacích.'],extra:BULLY_HELP},
+   bins:BULLY_BINS,question:'Je to kyberšikana?',shuffle:false,label:'Situace',
+   items:()=>shuffle(BULLY_TYPES.slice()).concat(shuffle(BULLY_SCEN.slice())),summary:BULLY_HELP})},
+ {id:'lights',topic:'bin',emoji:'💡',title:'Binární světýlka',desc:'Rozsviť řetěz a počítej ve dvojkové soustavě',run:gameLights},
+ {id:'pixels',topic:'bin',emoji:'🎨',title:'Tajný obrázek',desc:'Z jedniček a nul nakresli obrázek',run:gamePixels},
+ {id:'isai',topic:'ai',emoji:'🔍',title:'Je to AI?',desc:'Kde všude se skrývá umělá inteligence?',run:quizGame({
+   intro:{lead:'<b>Umělá inteligence (AI)</b> je program, který se naučil z obrovského množství příkladů. Díky tomu umí třeba poznat obličej, rozumět řeči nebo doporučit video. Obyčejný stroj nebo program se nic neučí – jen dělá přesně to, co mu někdo nastavil.',steps:['Uvidíš nějakou věc nebo aplikaci.','Rozhodni: <b>🤖 Používá AI</b>, nebo <b>⚙️ Bez AI</b>?']},
+   bins:AI_BINS,question:'Používá to umělou inteligenci?',items:ISAI,label:'Věc'})},
+ {id:'aimyth',topic:'ai',emoji:'🤔',title:'Pravda, nebo mýtus?',desc:'Co AI umí a co ne',run:quizGame({
+   intro:{lead:'O umělé inteligenci se říká spousta věcí. Některé jsou pravda, jiné jsou <b>mýty</b> – tedy věci, kterým lidé věří, ale nejsou pravdivé.',steps:['Přečti si tvrzení.','Rozhodni: <b>👍 Pravda</b>, nebo <b>👎 Mýtus</b>?']},
+   bins:MYTH_BINS,question:'Je to pravda?',items:MYTHS,label:'Tvrzení',
+   summary:`<div class="help-box" style="--tc:#8a4fd6"><h3>🤖 Jak chytře používat AI</h3><ul><li>AI je pomocník, ale <b>může se mýlit</b>.</li><li>Důležité věci <b>ověřuj</b> i jinde.</li><li>Nepiš do ní <b>osobní údaje</b>.</li><li>Přemýšlet a učit se musíš <b>ty</b>. 🧠</li></ul></div>`})},
+ {id:'robot',topic:'ai',emoji:'🤖',title:'Nauč robota',desc:'Natrénuj vlastní malou AI',run:gameRobot},
+ {id:'parts',topic:'basics',emoji:'🖨️',title:'Části počítače',desc:'Vstupní, nebo výstupní zařízení?',run:quizGame({
+   intro:{lead:'Počítač má spoustu „pomocníků“. Některé posílají informace <b>do počítače</b> – to jsou <b>vstupní zařízení</b> 📥. Jiné ti něco <b>z počítače ukazují</b>, hrají nebo tisknou – to jsou <b>výstupní zařízení</b> 📤.',steps:['Rozhodni, jestli je zařízení vstupní, nebo výstupní.','Na konci tě čekají 4 otázky o tom, co je uvnitř počítače.']},
+   bins:IO_BINS,question:'Je to vstupní, nebo výstupní zařízení?',shuffle:false,label:'Úkol',
+   items:()=>shuffle(IO.slice()).concat(IO_EXTRA)})},
+ {id:'reindeer',topic:'basics',emoji:'🦌',title:'Sobí algoritmus',desc:'Naprogramuj soba, ať dojde k saním',run:gameReindeer},
+ {id:'pexeso',topic:'basics',emoji:'🃏',title:'Vánoční pexeso',desc:'Najdi dvojice pojmů z informatiky',run:gamePexeso},
+];
+
+/* =====================================================================
+   OBRAZOVKY
+   ===================================================================== */
+function updateTopbar(){
+  const stars=GAMES.reduce((s,g)=>s+((state.results[g.id]&&state.results[g.id].stars)||0),0);
+  $('#who').textContent='👤 '+(state.name||'Host');
+  $('#starcount').textContent='⭐ '+stars+' / '+GAMES.length*3;
+  $('#soundBtn').textContent=state.sound?'🔊 Zvuk':'🔇 Ticho';
+}
+const starsHTML=n=>'★'.repeat(n)+'<span class="off">'+'★'.repeat(3-n)+'</span>';
+function starPath(R=24,r=10){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,d=i%2?r:R;p+=(i?'L':'M')+(Math.cos(a)*d).toFixed(1)+','+(Math.sin(a)*d).toFixed(1);}return p+'Z';}
+const ORN_POS=[[150,100],[122,126],[178,126],[122,160],[178,160],[96,200],[150,190],[204,200],[150,244],[66,288],[112,270],[162,290],[212,270]];
+function treeSVG(){
+  const all=GAMES.every(g=>state.results[g.id]);
+  const lights=[[104,128],[196,128],[80,206],[220,206],[60,296],[240,296],[150,140],[150,222]].map(([x,y],i)=>`<circle class="light" cx="${x}" cy="${y}" r="3" fill="#ffe27a" style="animation-delay:${i*.2}s"/>`).join('');
+  const orns=GAMES.map((g,i)=>{
+    const [x,y]=ORN_POS[i];const t=TOPICS.find(t=>t.id===g.topic);
+    return state.results[g.id]
+      ?`<g class="orn done" data-g="${g.id}" style="--d:${(i*.23).toFixed(2)}s"><title>${g.title}</title><rect x="${x-3}" y="${y-15}" width="6" height="5" rx="1" fill="#d6b24a"/><circle cx="${x}" cy="${y}" r="11" fill="${t.color}" stroke="#fff" stroke-width="1.5"/><circle cx="${x-4}" cy="${y-4}" r="3" fill="rgba(255,255,255,.75)"/></g>`
+      :`<g class="orn" data-g="${g.id}"><title>${g.title} – ozdoba zatím chybí</title><circle cx="${x}" cy="${y}" r="10" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.65)" stroke-width="1.5" stroke-dasharray="3 3"/></g>`;
+  }).join('');
+  return `<svg class="tree" viewBox="0 0 300 350" role="img" aria-label="Vánoční stromeček s ozdobami">
+    <rect x="130" y="305" width="40" height="38" rx="5" fill="#7a4a24"/>
+    <polygon points="150,160 18,312 282,312" fill="#1b7a4b"/>
+    <polygon points="150,90 42,222 258,222" fill="#21925a"/>
+    <polygon points="150,36 68,142 232,142" fill="#28a866"/>
+    <path d="M96,132 Q150,152 206,130 M70,212 Q150,240 232,210 M48,300 Q150,330 252,298" stroke="#f5d76e" stroke-width="2.5" fill="none" stroke-dasharray="1 8" stroke-linecap="round"/>
+    ${lights}${orns}
+    <path class="star ${all?'lit':''}" transform="translate(150,32)" d="${starPath()}"/>
+  </svg>`;
+}
+function tileHTML(g){const r=state.results[g.id];return `<button class="tile ${r?'done':''}" data-g="${g.id}"><span class="t-emoji">${g.emoji}</span><span class="t-title">${g.title}</span><span class="t-desc">${g.desc}</span><span class="t-stars" aria-label="${r?r.stars:0} ze 3 hvězdiček">${starsHTML(r?r.stars:0)}</span>${r?'<span class="badge">✔ Hotovo</span>':''}</button>`;}
+
+function showHome(){
+  clearTimers();updateTopbar();
+  const done=GAMES.filter(g=>state.results[g.id]).length,all=done===GAMES.length;
+  const next=GAMES.find(g=>!state.results[g.id]);
+  app.innerHTML=`<section class="home">
+    <div class="hero"><h1>🎄 Vánoční dílna informatiky</h1>
+      <p>${state.name?`Ahoj, <b>${esc(state.name)}</b>! `:''}Vyber si hru, splň úkol a ozdob stromeček. Za každou dokončenou hru přibude na stromečku ozdoba a získáš až 3 hvězdičky ⭐.</p></div>
+    <div class="home-grid">
+      <aside class="tree-card">${treeSVG()}
+        <div class="tree-stats">Ozdoby: <b>${done} / ${GAMES.length}</b></div>
+        ${all?`<div class="all-done">🌟 Celý stromeček je ozdobený! Jsi hvězda informatiky!${GAMES.every(g=>state.results[g.id].stars===3)?' A máš i všechny hvězdičky! 🏆':' Zkusíš ještě získat všechny hvězdičky?'}</div>`:`<button class="btn gold" id="nextBtn">Nevíš, co hrát?<br>Zkus: ${next.emoji} ${next.title}</button>`}
+      </aside>
+      <div class="topics">${TOPICS.map(t=>`<section class="topic" style="--tc:${t.color}"><h2><span class="topic-emoji">${t.emoji}</span>${t.name}</h2><div class="tiles">${GAMES.filter(g=>g.topic===t.id).map(tileHTML).join('')}</div></section>`).join('')}</div>
+    </div></section>`;
+  $$('[data-g]',app).forEach(el=>el.addEventListener('click',()=>{sfx('click');openGame(el.dataset.g);}));
+  const nb=$('#nextBtn');if(nb)nb.onclick=()=>{sfx('click');openGame(next.id);};
+  window.scrollTo(0,0);
+}
+
+function openGame(id){
+  clearTimers();
+  const g=GAMES.find(x=>x.id===id),t=TOPICS.find(x=>x.id===g.topic);
+  app.innerHTML=`<section class="game" style="--tc:${t.color}">
+    <div class="game-head"><button class="btn ghost back">⬅ Ke stromečku</button>
+      <div class="game-title"><span class="gt-emoji">${g.emoji}</span><div><div class="gt-topic">${t.name}</div><h2>${g.title}</h2></div></div></div>
+    <div class="card game-body"></div></section>`;
+  $('.back',app).onclick=showHome;
+  window.scrollTo(0,0);
+  g.run(g,$('.game-body',app));
+}
+
+function intro(body,o,onStart){
+  body.innerHTML=`<div class="intro"><p class="lead">${o.lead}</p>${o.steps?`<div class="how"><h3>Jak na to</h3><ol>${o.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>`:''}${o.extra||''}<button class="btn primary big start">${o.startLabel||'Začít ▶'}</button></div>`;
+  $('.start',body).onclick=()=>{sfx('click');onStart();};
+}
+
+function finishGame(game,body,score,max,extra='',starsOverride=null,line=null){
+  const ratio=max?score/max:1;
+  const stars=starsOverride!=null?starsOverride:(ratio>=.9?3:ratio>=.6?2:1);
+  const prev=state.results[game.id],first=!prev;
+  if(!prev||stars>prev.stars||(stars===prev.stars&&score>prev.score))state.results[game.id]={stars,score,max};
+  save();updateTopbar();
+  const all=GAMES.every(g=>state.results[g.id]),finale=all&&first;
+  sfx('win');burst(finale?90:36);
+  const msg=stars===3?'Výborně! Jsi jednička! 🏆':stars===2?'Moc dobře! Ještě kousek a máš všechny hvězdičky.':'Dobrý začátek! Zkus hru znovu a získej víc hvězdiček.';
+  const next=GAMES.find(g=>!state.results[g.id])||GAMES[(GAMES.indexOf(game)+1)%GAMES.length];
+  body.innerHTML=`<div class="result">
+    <div class="big-emoji">${finale?'🌟':'🎁'}</div>
+    <h2>${line||`Správně: ${score} z ${max}`}</h2>
+    <div class="result-stars">${starsHTML(stars)}</div>
+    <p class="lead">${msg}</p>
+    ${first?'<p class="orn-msg">🎄 Na stromeček přibyla nová ozdoba!</p>':''}
+    ${finale?'<p class="orn-msg gold">🌟 Celý stromeček je ozdobený! Na špičce se rozsvítila hvězda!</p>':''}
+    ${extra}
+    <div class="btn-row"><button class="btn ghost again">🔁 Hrát znovu</button><button class="btn ghost home">🎄 Ke stromečku</button>${next&&next!==game?`<button class="btn primary nextg">Další hra: ${next.emoji} ${next.title} ➜</button>`:''}</div>
+  </div>`;
+  $('.again',body).onclick=()=>openGame(game.id);
+  $('.home',body).onclick=showHome;
+  const ng=$('.nextg',body);if(ng)ng.onclick=()=>openGame(next.id);
+}
+
+/* ---------- univerzální kvíz / třídění ---------- */
+function quizGame(cfg){
+  return (game,body)=>intro(body,cfg.intro,()=>runQuiz(game,body,typeof cfg.items==='function'?cfg.items():cfg.items,cfg));
+}
+function runQuiz(game,body,items,opts={}){
+  const list=opts.shuffle===false?items.slice():shuffle(items.slice());
+  const bins=opts.bins;let i=0,score=0;
+  function show(){
+    const it=list[i],isBins=!it.options;let options,correct;
+    if(isBins){options=bins.map(b=>b.label);correct=it.a;}
+    else{const idx=shuffle(it.options.map((_,k)=>k));options=idx.map(k=>it.options[k]);correct=idx.indexOf(it.a);}
+    const ask=it.ask||(isBins?opts.question:'');
+    body.innerHTML=`<div class="quiz">
+      <div class="progress"><div class="progress-bar" style="width:${i/list.length*100}%"></div></div>
+      <div class="qmeta">${opts.label||'Otázka'} ${i+1} z ${list.length} · ✔ ${score}</div>
+      ${it.emoji?`<div class="qemoji">${it.emoji}</div>`:''}
+      <div class="qtext">${it.q}</div>
+      ${ask?`<div class="qask">${ask}</div>`:''}
+      <div class="${isBins?'bins':'opts'}">${options.map((o,k)=>isBins
+        ?`<button class="bin" data-k="${k}"><span class="bin-emoji">${bins[k].emoji}</span><span>${o}</span></button>`
+        :`<button class="opt" data-k="${k}"><span class="opt-letter">${'ABCD'[k]}</span><span>${o}</span></button>`).join('')}</div>
+      <div class="feedback" hidden></div></div>`;
+    $$('[data-k]',body).forEach(b=>b.onclick=()=>answer(+b.dataset.k,correct,it));
+  }
+  function answer(k,correct,it){
+    const btns=$$('[data-k]',body);btns.forEach(b=>b.disabled=true);
+    const ok=k===correct;if(ok){score++;sfx('ok');}else sfx('bad');
+    btns[correct].classList.add('correct');if(!ok)btns[k].classList.add('wrong');
+    const fb=$('.feedback',body);fb.hidden=false;fb.className='feedback '+(ok?'good':'bad');
+    fb.innerHTML=`<div class="fb-title">${ok?pick(PRAISE):'Tentokrát ne… Správná odpověď je zeleně.'}</div><div class="fb-text">${it.ex||''}</div><button class="btn primary next">${i+1<list.length?'Další ➜':'Výsledek 🎁'}</button>`;
+    const nx=$('.next',fb);nx.focus({preventScroll:true});fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+    nx.onclick=()=>{i++;if(i<list.length)show();else finishGame(game,body,score,list.length,opts.summary||'');};
+  }
+  show();
+}
+
+/* ---------- Heslo-o-metr ---------- */
+function gamePassword(game,body){
+  intro(body,{lead:'Heslo je jako klíč od tvého pokoje. Čím složitější klíč, tím hůř ho zloděj napodobí. 🗝️',
+    steps:['Nejdřív si vyzkoušíš <b>Heslo-o-metr</b>: vymysli heslo, které ho úplně naplní.','Pak budeš vybírat, které heslo je bezpečnější, a odpovíš na pár otázek.'],
+    extra:'<div class="warn">⚠️ Nikdy sem nepiš své skutečné heslo! Vymysli si úplně nové – jen na hraní.</div>'},meter);
+  function meter(){
+    body.innerHTML=`<div class="warn">⚠️ Piš jen vymyšlené heslo, ne své skutečné!</div>
+      <label class="pw-label" for="pwIn">Vymysli heslo:</label>
+      <input id="pwIn" class="pw-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Sem napiš heslo…">
+      <div class="meter"><div class="meter-bar"></div></div><div class="meter-label">Začni psát…</div>
+      <ul class="checks">${PW_CHECKS.map((c,i)=>`<li data-c="${i}"><span class="ck">○</span> ${c.t}</li>`).join('')}</ul>
+      <div class="tip">💡 <b>Trik:</b> Vymysli si větu a slož z ní heslo. Třeba „Sob Rudolf sní 3 mrkve!“ → <code>SobRudolfSni3Mrkve!</code></div>
+      <div class="center"><button class="btn primary big go" disabled>Pokračovat ➜</button></div>`;
+    const inp=$('#pwIn',body);inp.focus();let celebrated=false;
+    inp.oninput=()=>{
+      const p=inp.value,res=PW_CHECKS.map(c=>c.f(p)),n=res.filter(Boolean).length;
+      res.forEach((ok,i)=>{const li=$(`[data-c="${i}"]`,body);li.classList.toggle('ok',ok);$('.ck',li).textContent=ok?'✔':'○';});
+      const lv=!p?['Začni psát…','#ccc']:n<=2?['Velmi slabé – roztaje jako sněhulák na slunci 💧','#d93a3a']:n<=4?['Slabé – zloděj by ho brzy uhodl 😬','#f08a24']:n===5?['Dobré, ale ještě to jde líp 🙂','#e2b714']:['Silné jako ledovec! 🧊💪','#1f8a5b'];
+      const bar=$('.meter-bar',body);bar.style.width=(p?Math.max(8,n/6*100):0)+'%';bar.style.background=lv[1];
+      $('.meter-label',body).textContent=lv[0];
+      $('.go',body).disabled=n<6;
+      if(n===6&&!celebrated){celebrated=true;sfx('ok');}
+    };
+    $('.go',body).onclick=()=>runQuiz(game,body,shuffle(PW_PAIRS.map(([w,s,ex])=>({q:'Které heslo je bezpečnější?',emoji:'🔐',options:[`<code>${w}</code>`,`<code>${s}</code>`],a:1,ex}))).concat(PW_RULES),
+      {shuffle:false,summary:`<div class="help-box" style="--tc:#d93a3a"><h3>🔐 Pravidla silného hesla</h3><ul><li><b>Dlouhé</b> – aspoň 12 znaků (pomůže vymyšlená věta).</li><li><b>Nic o tobě</b> – žádné jméno, datum narození ani jméno mazlíčka.</li><li><b>Každý účet jiné heslo.</b></li><li><b>Nikomu ho neříkej</b> – jen rodičům.</li></ul></div>`});
+  }
+}
+
+/* ---------- Binární světýlka ---------- */
+function gameLights(game,body){
+  const V=[16,8,4,2,1],C=['#ff5252','#ffca3a','#5ee87a','#4ea8ff','#ff7ad9'];
+  const bitsOf=n=>V.map(v=>(n&v)?1:0);
+  const sumText=bits=>bits.map((b,k)=>b?V[k]:0).filter(Boolean).join(' + ');
+  const garland=(bits,click)=>`<div class="garland">${V.map((v,k)=>`<div class="bulb-wrap"><div class="bulb-val">${v}</div><button class="bulb ${bits[k]?'on':''}" style="--bc:${C[k]}" data-b="${k}" ${click?'':'disabled'} aria-label="Žárovka s hodnotou ${v}, ${bits[k]?'svítí':'nesvítí'}"></button><div class="bulb-bit">${bits[k]}</div></div>`).join('')}</div>`;
+  intro(body,{lead:'Počítač zná jen dvě číslice: <b>0</b> a <b>1</b>. Je to jako u žárovky: <b>0 = zhasnuto</b>, <b>1 = rozsvíceno</b>. Tomu se říká <b>dvojková (binární) soustava</b>.',
+    steps:['Každá žárovka má svou hodnotu: 16, 8, 4, 2 a 1. Každá je dvakrát větší než ta vedle ní.','Číslo zjistíš tak, že <b>sečteš hodnoty rozsvícených žárovek</b>.','Někdy budeš žárovky rozsvěcet klikáním, jindy budeš číst, jaké číslo svítí. Úkolů je 10.'],
+    extra:`<div class="example"><div class="ex-title">Příklad: 16 + 4 + 1 = <b>21</b>, dvojkově se to píše <b>10101</b></div>${garland(bitsOf(21),false)}</div>`},start);
+  let rounds,r,score,first;
+  function start(){rounds=[[2,7],[2,7],[8,15],[8,15],[16,23],[16,23],[24,31],[24,31],[9,30],[9,30]].map((g,i)=>({m:i%2?'read':'set',n:rnd(g[0],g[1])}));r=0;score=0;show();}
+  const head=()=>`<div class="progress"><div class="progress-bar" style="width:${r/rounds.length*100}%"></div></div><div class="qmeta">Úkol ${r+1} z ${rounds.length} · napoprvé správně ${score}</div>`;
+  function show(){
+    const R=rounds[r];first=true;
+    if(R.m==='set'){
+      const bits=[0,0,0,0,0];
+      body.innerHTML=`${head()}<div class="task">Rozsviť číslo <span class="big-num">${R.n}</span></div><p class="center muted">Klikáním na žárovky je rozsvítíš nebo zhasneš.</p><div class="g-holder"></div><div class="readout">Dvojkově: <b class="rb"></b> &nbsp; Desítkově: <b class="rd"></b></div><div class="center"><button class="btn primary big chk">Zkontrolovat ✔</button></div><div class="feedback" hidden></div>`;
+      const total=()=>bits.reduce((s,b,k)=>s+b*V[k],0);
+      const draw=()=>{$('.g-holder',body).innerHTML=garland(bits,true);$('.rb',body).textContent=bits.join('');$('.rd',body).textContent=total();
+        $$('.bulb',body).forEach(b=>b.onclick=()=>{bits[+b.dataset.b]^=1;sfx('click');draw();});};
+      draw();
+      $('.chk',body).onclick=()=>{const s=total();
+        if(s===R.n)success(`${sumText(bits)} = ${R.n}. Dvojkově se číslo ${R.n} píše <b>${bits.join('')}</b>.`);
+        else fail(`Teď svítí <b>${s}</b>, ale potřebuješ <b>${R.n}</b>. ${s<R.n?'Je to málo – něco ještě rozsviť.':'Je to moc – něco zhasni.'} Tip: začni u největší žárovky, která se do čísla ještě „vejde“.`);};
+    }else{
+      const bits=bitsOf(R.n);
+      body.innerHTML=`${head()}<div class="task">Jaké číslo svítí?</div>${garland(bits,false)}<div class="readout">Dvojkově: <b>${bits.join('')}</b></div><div class="num-row"><input class="num-in" type="number" min="0" max="31" inputmode="numeric" placeholder="?" aria-label="Tvoje odpověď"><button class="btn primary big chk">Zkontrolovat ✔</button></div><div class="feedback" hidden></div>`;
+      const inp=$('.num-in',body);inp.focus();
+      const check=()=>{const v=parseInt(inp.value,10);if(isNaN(v)){inp.focus();return;}
+        if(v===R.n)success(`${sumText(bits)} = ${R.n}`);
+        else fail(`To není ono. Sečti hodnoty rozsvícených žárovek: ${sumText(bits)} = ?`);};
+      $('.chk',body).onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    }
+  }
+  function success(text){
+    if(first)score++;sfx('ok');
+    $$('.bulb, .chk, .num-in',body).forEach(b=>b.disabled=true);
+    const fb=$('.feedback',body);fb.hidden=false;fb.className='feedback good';
+    fb.innerHTML=`<div class="fb-title">${pick(PRAISE)}</div><div class="fb-text">${text}</div><button class="btn primary nx">${r+1<rounds.length?'Další ➜':'Výsledek 🎁'}</button>`;
+    const nx=$('.nx',fb);nx.focus({preventScroll:true});fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+    nx.onclick=()=>{r++;if(r<rounds.length)show();else finishGame(game,body,score,rounds.length,
+      `<div class="tip">💡 <b>Zajímavost:</b> Jedna žárovka = <b>1 bit</b>. Osm bitů dohromady = <b>1 bajt</b>. S osmi žárovkami (128, 64, 32, 16, 8, 4, 2, 1) napočítáš až do <b>255</b>!</div>`,null,`Napoprvé správně: ${score} z ${rounds.length}`);};
+  }
+  function fail(text){first=false;sfx('bad');const fb=$('.feedback',body);fb.hidden=false;fb.className='feedback bad';fb.innerHTML=`<div class="fb-title">Ještě ne – zkus to znovu!</div><div class="fb-text">${text}</div>`;}
+}
+
+/* ---------- Tajný obrázek ---------- */
+function gamePixels(game,body){
+  intro(body,{lead:'Obrázek na obrazovce se skládá z malinkých čtverečků – <b>pixelů</b>. Počítač si u každého pixelu pamatuje číslo. U nás to bude jednoduché: <b>1 = vybarvit</b>, <b>0 = nechat prázdné</b>.',
+    steps:['Vlevo u každého řádku je kód z jedniček a nul.','Klikni na čtverečky, které mají být vybarvené (1). Dalším kliknutím barvu zrušíš.','Když je řádek správně, objeví se ✔. Až budou správně všechny řádky, uvidíš tajný obrázek!','Čekají tě 3 tajné obrázky.'],startLabel:'Kreslit ▶'},()=>show(0));
+  function show(p){
+    const P=PICS[p],grid=P.rows.map(()=>Array(8).fill(0));
+    body.innerHTML=`<div class="qmeta">Tajný obrázek ${p+1} ze ${PICS.length}</div><div class="task">Co se skrývá v kódu? 🤔</div>
+      <div class="pix-wrap"><table class="pix" style="--pc:${P.color}"><tbody>${P.rows.map((row,y)=>`<tr><td class="code" data-row="${y}">${row.split('').map(d=>d==='1'?'<b>1</b>':'0').join(' ')}</td>${Array.from({length:8},(_,x)=>`<td><button class="cell" data-x="${x}" data-y="${y}" aria-label="Řádek ${y+1}, sloupec ${x+1}"></button></td>`).join('')}<td class="st" data-st="${y}"></td></tr>`).join('')}</tbody></table></div>
+      <div class="center"><button class="btn ghost clr">🧽 Vymazat vše</button></div><div class="feedback" hidden></div>`;
+    const upd=()=>{let all=true;P.rows.forEach((row,y)=>{const ok=grid[y].join('')===row;if(!ok)all=false;$(`[data-st="${y}"]`,body).textContent=ok?'✔':'';$(`[data-row="${y}"]`,body).classList.toggle('ok',ok);});return all;};
+    $$('.cell',body).forEach(c=>c.onclick=()=>{const x=+c.dataset.x,y=+c.dataset.y;grid[y][x]^=1;c.classList.toggle('on',!!grid[y][x]);sfx('click');if(upd())done();});
+    $('.clr',body).onclick=()=>{grid.forEach(row=>row.fill(0));$$('.cell',body).forEach(c=>c.classList.remove('on'));upd();};
+    function done(){
+      sfx('ok');$$('.cell, .clr',body).forEach(b=>b.disabled=true);$('.pix',body).classList.add('reveal');
+      const fb=$('.feedback',body);fb.hidden=false;fb.className='feedback good';
+      fb.innerHTML=`<div class="fb-title">Je to ${P.emoji} ${P.name}!</div><div class="fb-text">Přesně takhle počítač „kreslí“ – podle jedniček a nul vybarví správné pixely.</div><button class="btn primary nx">${p+1<PICS.length?'Další obrázek ➜':'Výsledek 🎁'}</button>`;
+      fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+      $('.nx',fb).onclick=()=>{if(p+1<PICS.length)show(p+1);else finishGame(game,body,PICS.length,PICS.length,`<div class="tip">💡 Opravdové obrázky mají miliony pixelů a každý pixel má číslo své barvy. I fotka v mobilu je ve skutečnosti jen spousta čísel!</div>`,3,'Všechny 3 obrázky jsou hotové!');};
+    }
+  }
+}
+
+/* ---------- Nauč robota ---------- */
+function gameRobot(game,body){
+  const TRAIN=[{e:'⛄',n:'sněhulák',k:'z'},{e:'🎿',n:'lyže',k:'z'},{e:'🧤',n:'rukavice',k:'z'},{e:'❄️',n:'sněhová vločka',k:'z'},{e:'🏖️',n:'pláž',k:'l'},{e:'🍦',n:'zmrzlina',k:'l'},{e:'🌻',n:'slunečnice',k:'l'},{e:'🕶️',n:'sluneční brýle',k:'l'}];
+  const TEST=[{e:'☃️',n:'sněhulák ve sněhu',s:0},{e:'⛷️',n:'lyžař',s:1},{e:'🧣',n:'šála',s:2},{e:'🌨️',n:'sněžení',s:3},{e:'🏝️',n:'ostrov s palmou',s:4},{e:'🍨',n:'pohár zmrzliny',s:5},{e:'🌼',n:'luční kytička',s:6},{e:'👙',n:'plavky',s:7}];
+  const LBL={z:'❄️ ZIMA',l:'☀️ LÉTO'};
+  let learned={};
+  intro(body,{lead:'Seznam se s robotem <b>Robíkem</b> 🤖. Je to malá umělá inteligence – zatím ale neumí vůbec nic! Úplně stejně se učí i opravdová AI: z <b>příkladů</b>.',
+    steps:['Nejdřív Robíkovi ukážeš 8 obrázků a řekneš mu, jestli patří k <b>zimě</b>, nebo k <b>létu</b>.','Pak dostane Robík obrázky, které ještě nikdy neviděl, a bude hádat sám.','Uvidíš, jak dobře se Robík od tebe naučil.'],startLabel:'Učit Robíka ▶'},train);
+  const memHTML=()=>{const ks=Object.keys(learned);if(!ks.length)return '';return `<div class="mem-title">🧠 Co už Robík ví:</div><div class="memory-list">${ks.map(k=>`<span class="mem">${TRAIN[k].e} → ${learned[k]==='z'?'❄️':'☀️'}</span>`).join('')}</div>`;};
+  function train(){
+    learned={};let i=0;const order=shuffle(TRAIN.map((_,k)=>k));
+    const step=()=>{const t=TRAIN[order[i]];
+      body.innerHTML=`<div class="qmeta">Učení: příklad ${i+1} z ${TRAIN.length}</div>
+        <div class="robot-row"><div class="robot">🤖</div><div class="bubble">${i===0?'Ahoj! Co je tohle? Patří to k zimě, nebo k létu?':pick(['A tohle?','Zajímavé! A co tohle?','Pamatuju si to. Další?','Učím se! A tohle?'])}</div></div>
+        <div class="item-big">${t.e}</div><div class="item-name">${t.n}</div>
+        <div class="bins"><button class="bin" data-k="z"><span class="bin-emoji">❄️</span>Zima</button><button class="bin" data-k="l"><span class="bin-emoji">☀️</span>Léto</button></div>${memHTML()}`;
+      $$('[data-k]',body).forEach(b=>b.onclick=()=>{learned[order[i]]=b.dataset.k;sfx('click');i++;if(i<TRAIN.length)step();else ready();});};
+    step();
+  }
+  function ready(){
+    body.innerHTML=`<div class="robot-row"><div class="robot">🤖</div><div class="bubble">Díky! Mám v hlavě 8 příkladů. Teď mi ukaž věci, které jsem ještě nikdy neviděl – zkusím je poznat sám!</div></div>${memHTML()}<div class="center" style="margin-top:18px"><button class="btn primary big go">Otestovat Robíka ▶</button></div>`;
+    $('.go',body).onclick=test;
+  }
+  function test(){
+    let i=0,score=0;const order=shuffle(TEST.map((_,k)=>k));
+    const step=()=>{
+      if(i===TEST.length)return pumpkin(score);
+      const t=TEST[order[i]];
+      body.innerHTML=`<div class="qmeta">Test: obrázek ${i+1} z ${TEST.length} · Robík má zatím správně ${score}</div><div class="item-big">${t.e}</div><div class="item-name">${t.n}</div><div class="robot-row"><div class="robot thinking">🤖</div><div class="bubble">Hmm, přemýšlím…</div></div><div class="feedback" hidden></div>`;
+      later(()=>{
+        const sim=TRAIN[t.s],guess=learned[t.s],truth=sim.k,ok=guess===truth;if(ok)score++;sfx(ok?'ok':'bad');
+        $('.robot',body).classList.remove('thinking');
+        $('.bubble',body).innerHTML=`Myslím, že je to <b>${LBL[guess]}</b>! Podobá se to na ${sim.e} (${sim.n}) a od tebe jsem se naučil, že to patří k: ${LBL[guess]}.`;
+        const fb=$('.feedback',body);fb.hidden=false;fb.className='feedback '+(ok?'good':'bad');
+        fb.innerHTML=`<div class="fb-title">${ok?'Robík má pravdu! ✔':'Robík se spletl! ✘'}</div><div class="fb-text">${ok?'Naučil se to správně – díky dobrým příkladům.':`Ve skutečnosti to patří k: <b>${LBL[truth]}</b>. Robík to ale neví – naučil se to tak z příkladů, které dostal.`}</div><button class="btn primary nx">Další ➜</button>`;
+        const nx=$('.nx',fb);nx.focus({preventScroll:true});nx.onclick=()=>{i++;step();};
+      },1100);
+    };
+    step();
+  }
+  function pumpkin(score){
+    const g=pick(['z','l']);
+    body.innerHTML=`<div class="qmeta">Bonus: něco úplně nového</div><div class="item-big">🎃</div><div class="item-name">dýně</div>
+      <div class="robot-row"><div class="robot">🤖</div><div class="bubble">Tohle jsem nikdy neviděl a nic podobného neznám… Tak hádám: <b>${LBL[g]}</b>?</div></div>
+      <div class="feedback bad"><div class="fb-title">Ani jedno! 🎃</div><div class="fb-text">Dýně patří spíš k <b>podzimu</b>. Robíka ale nikdo nenaučil, co je podzim – zná jen zimu a léto. <b>AI ví jen to, co se naučila z příkladů.</b> Když něco nezná, často prostě hádá.</div><button class="btn primary nx">Výsledek 🎁</button></div>`;
+    $('.nx',body).onclick=()=>finishGame(game,body,score,TEST.length,
+      `<div class="help-box" style="--tc:#8a4fd6"><h3>🧠 Co sis vyzkoušel/a</h3><ul><li>AI se učí z <b>příkladů</b> (odborně z <b>dat</b>).</li><li>Když dostane <b>špatné příklady</b>, naučí se <b>špatně</b> – a pak se mýlí.</li><li>Věci, které nikdy neviděla, AI jen <b>hádá</b>.</li></ul><p>🔁 Zkus hru znovu a Robíka <b>schválně nauč špatně</b>. Co se stane?</p></div>`,null,`Robík poznal správně ${score} z ${TEST.length} obrázků`);
+  }
+}
+
+/* ---------- Sobí algoritmus ---------- */
+function parseLevel(L){const g=L.map.map(r=>r.split(''));let s,goal;const gifts=[];g.forEach((row,y)=>row.forEach((c,x)=>{if(c==='S')s=[y,x];if(c==='G')goal=[y,x];if(c==='D')gifts.push([y,x]);}));return {g,s,goal,gifts,H:g.length,W:g[0].length};}
+function shortest(P){
+  const full=(1<<P.gifts.length)-1,gi=(y,x)=>P.gifts.findIndex(([a,b])=>a===y&&b===x);
+  const q=[[P.s[0],P.s[1],0,0]],seen=new Set([P.s[0]+','+P.s[1]+',0']);
+  while(q.length){const [y,x,m,d]=q.shift();if(y===P.goal[0]&&x===P.goal[1]&&m===full)return d;
+    for(const k in DIRS){const ny=y+DIRS[k][0],nx=x+DIRS[k][1];if(ny<0||nx<0||ny>=P.H||nx>=P.W||P.g[ny][nx]==='T')continue;let nm=m;const i=gi(ny,nx);if(i>=0)nm|=1<<i;const kk=ny+','+nx+','+nm;if(!seen.has(kk)){seen.add(kk);q.push([ny,nx,nm,d+1]);}}}
+  return -1;
+}
+function gameReindeer(game,body){
+  const optimal=[];
+  intro(body,{lead:'Sob se ztratil a potřebuje se dostat k Ježíškovým saním 🛷. Pomůžeš mu? Napíšeš mu <b>program</b> – přesný seznam kroků. Takovému postupu se říká <b>algoritmus</b>.',
+    steps:['Klikáním na šipky poskládej program – každá šipka = jeden krok o jedno políčko.','Pak klikni na <b>▶ Spustit</b> a sob tvůj program provede krok za krokem.','Pozor na stromky 🌲 – přes ty sob neprojde. A nesmí vyběhnout z mapy!','V těžších úrovních musí sob cestou posbírat všechny dárky 🎁.'],startLabel:'Programovat ▶'},()=>level(0));
+  function level(n){
+    const L=LEVELS[n],P=parseLevel(L),best=shortest(P);
+    let prog=[],pos=P.s.slice(),got=new Set();
+    body.innerHTML=`<div class="qmeta">Úroveň ${n+1} z ${LEVELS.length}</div><div class="tip">💡 ${L.tip}</div>
+      <div class="maze" style="grid-template-columns:repeat(${P.W},auto)"></div>
+      <div class="cmds">${Object.keys(DIRS).map(k=>`<button class="btn ghost cmd" data-d="${k}" aria-label="${DIRS[k][3]}" title="${DIRS[k][3]}">${DIRS[k][2]}</button>`).join('')}</div>
+      <div class="prog-label">Tvůj program (<span class="pc">0</span> kroků):</div><div class="program"></div>
+      <div class="btn-row"><button class="btn ghost undo">⌫ Smazat poslední</button><button class="btn ghost clear">🗑️ Smazat vše</button><button class="btn primary big run">▶ Spustit</button></div>
+      <div class="feedback" hidden></div>`;
+    const fb=$('.feedback',body);
+    const drawMaze=hit=>{$('.maze',body).innerHTML=P.g.map((row,y)=>row.map((c,x)=>{
+      const here=pos[0]===y&&pos[1]===x;let e='',cls='mcell';
+      if(c==='T'){e='🌲';cls+=' tree';}else if(c==='G')e='🛷';else if(c==='D'&&!got.has(y+','+x))e='🎁';
+      if(here){e=c==='G'?'<span style="font-size:.75em">🦌🛷</span>':'🦌';cls+=' here';}
+      if(hit&&hit[0]===y&&hit[1]===x)cls+=' hit';
+      return `<div class="${cls}">${e}</div>`;}).join('')).join('');};
+    const drawProg=(active=-1)=>{$('.program',body).innerHTML=prog.length?prog.map((d,i)=>`<span class="chip ${i===active?'active':''}">${DIRS[d][2]}</span>`).join(''):'<span class="muted">Zatím prázdný – klikni na šipky.</span>';$('.pc',body).textContent=prog.length;};
+    const reset=()=>{pos=P.s.slice();got=new Set();drawMaze();};
+    const busy=b=>$$('.cmd, .undo, .clear, .run',body).forEach(x=>x.disabled=b);
+    $$('.cmd',body).forEach(b=>b.onclick=()=>{if(prog.length>=30)return;prog.push(b.dataset.d);sfx('click');fb.hidden=true;reset();drawProg();});
+    $('.undo',body).onclick=()=>{prog.pop();fb.hidden=true;reset();drawProg();};
+    $('.clear',body).onclick=()=>{prog=[];fb.hidden=true;reset();drawProg();};
+    $('.run',body).onclick=()=>{
+      if(!prog.length)return;reset();busy(true);fb.hidden=true;let i=0;
+      const tick=()=>{
+        if(i>=prog.length)return end();
+        drawProg(i);const ny=pos[0]+DIRS[prog[i]][0],nx=pos[1]+DIRS[prog[i]][1];
+        if(ny<0||nx<0||ny>=P.H||nx>=P.W){sfx('bad');return fail(`Au! V ${i+1}. kroku by sob vyběhl z mapy.`);}
+        if(P.g[ny][nx]==='T'){sfx('bad');drawMaze([ny,nx]);return fail(`Bum! V ${i+1}. kroku sob narazil do stromku 🌲.`);}
+        pos=[ny,nx];if(P.g[ny][nx]==='D')got.add(ny+','+nx);sfx('click');drawMaze();i++;later(tick,420);
+      };
+      later(tick,250);
+    };
+    function end(){drawProg();const atGoal=pos[0]===P.goal[0]&&pos[1]===P.goal[1];
+      if(atGoal&&got.size===P.gifts.length)return win();
+      sfx('bad');fail(atGoal?'Sob je u saní, ale nemá všechny dárky 🎁!':'Program skončil, ale sob ještě není u saní 🛷.');}
+    function fail(msg){busy(false);fb.hidden=false;fb.className='feedback bad';
+      fb.innerHTML=`<div class="fb-title">Ještě to nevyšlo</div><div class="fb-text">${msg} Oprav program a zkus to znovu. Programátoři taky hledají chyby – říká se tomu <b>ladění</b>. 🐞</div><button class="btn ghost rs">↺ Vrátit soba na start</button>`;
+      $('.rs',fb).onclick=()=>{reset();fb.hidden=true;};fb.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    function win(){
+      const opt=prog.length<=best;if(opt)optimal[n]=true;sfx('ok');burst(14);
+      fb.hidden=false;fb.className='feedback good';
+      fb.innerHTML=`<div class="fb-title">Hurá, sob je u saní! 🦌🛷</div><div class="fb-text">Tvůj program má <b>${prog.length}</b> kroků. ${opt?'To je nejkratší možná cesta – bonusová hvězdička! ⭐':`Nejkratší možný program má ${best} kroků. Zkusíš ho najít? Nebo pokračuj dál.`}</div><div class="btn-row">${opt?'':'<button class="btn ghost retry">↺ Zkusit kratší</button>'}<button class="btn primary nx">${n+1<LEVELS.length?'Další úroveň ➜':'Výsledek 🎁'}</button></div>`;
+      fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+      const rt=$('.retry',fb);if(rt)rt.onclick=()=>{busy(false);reset();drawProg();fb.hidden=true;};
+      $('.nx',fb).onclick=()=>{if(n+1<LEVELS.length)level(n+1);else{const s=optimal.filter(Boolean).length;
+        finishGame(game,body,s,LEVELS.length,`<div class="tip">💡 Program je přesný návod pro počítač. Počítač udělá <b>přesně</b> to, co mu napíšeš – i když je to chyba. Proto musí programátoři přemýšlet krok za krokem.</div>`,s>=4?3:s>=2?2:1,`Všech ${LEVELS.length} úrovní hotovo! Nejkratší cestu jsi našel/našla ${s}×.`);}};
+    }
+    reset();drawProg();
+  }
+}
+
+/* ---------- Pexeso ---------- */
+function gamePexeso(game,body){
+  intro(body,{lead:'Klasické pexeso, ale s pojmy z informatiky! Ke každému pojmu najdi jeho vysvětlení (vysvětlení mají ikonku 💬).',
+    steps:['Klikni na dvě kartičky – otočí se.','Když k sobě patří (pojem + vysvětlení), zůstanou otočené.','Najdi všech 8 dvojic na co nejméně tahů.'],startLabel:'Hrát ▶'},play);
+  function play(){
+    const cards=shuffle(PAIRS.flatMap((p,i)=>[{id:i,html:`<span class="me">${p[0]}</span>${p[1]}`},{id:i,html:`<span class="me">💬</span>${p[2]}`}]));
+    let open=[],moves=0,found=0,lock=false;
+    body.innerHTML=`<div class="qmeta">Tahy: <span class="mv">0</span> · Nalezené dvojice: <span class="fd">0</span> / ${PAIRS.length}</div><div class="memory">${cards.map((c,i)=>`<button class="mcard" data-i="${i}" aria-label="Kartička ${i+1}">❄️</button>`).join('')}</div>`;
+    $$('.mcard',body).forEach(b=>b.onclick=()=>{
+      if(lock||b.classList.contains('open'))return;
+      b.classList.add('open');b.innerHTML=cards[+b.dataset.i].html;sfx('click');open.push(b);
+      if(open.length<2)return;
+      moves++;$('.mv',body).textContent=moves;const [a,c]=open;
+      if(cards[+a.dataset.i].id===cards[+c.dataset.i].id){
+        a.classList.add('matched');c.classList.add('matched');open=[];found++;$('.fd',body).textContent=found;sfx('ok');
+        if(found===PAIRS.length)later(()=>finishGame(game,body,PAIRS.length,PAIRS.length,`<p>Nejlepší možný výsledek je 8 tahů. Ty jsi měl/a <b>${moves}</b>.</p>`,moves<=14?3:moves<=20?2:1,`Všech ${PAIRS.length} dvojic za ${moves} tahů!`),800);
+      }else{lock=true;later(()=>{[a,c].forEach(x=>{x.classList.remove('open');x.textContent='❄️';});open=[];lock=false;},1100);}
+    });
+  }
+}
+
+/* ---------- modální okna a start ---------- */
+function modal(html,onMount){const bg=document.createElement('div');bg.className='modal-bg';bg.innerHTML=`<div class="modal" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(bg);const close=()=>bg.remove();onMount(bg,close);}
+function askName(){
+  modal(`<div class="modal-emoji">🎅</div><h2>Ahoj! Jak ti máme říkat?</h2><p>Napiš svou přezdívku nebo křestní jméno.</p><input id="nameIn" maxlength="20" autocomplete="off" placeholder="např. Sněhová vločka"><div class="tip">💡 Na internetu je bezpečnější používat přezdívku než celé jméno.</div><div class="btn-row"><button class="btn primary big" id="nameOk">Jdeme na to! 🎄</button></div>`,(bg,close)=>{
+    const inp=$('#nameIn',bg);inp.value=state.name||'';setTimeout(()=>inp.focus(),50);
+    const ok=()=>{state.name=inp.value.trim().slice(0,20);save();close();showHome();};
+    $('#nameOk',bg).onclick=ok;inp.onkeydown=e=>{if(e.key==='Enter')ok();};
+  });
+}
+function askReset(){
+  modal(`<div class="modal-emoji">👤</div><h2>Nový hráč?</h2><p>Na tomto počítači se smaže jméno, ozdoby i hvězdičky.</p><div class="btn-row"><button class="btn ghost" id="no">Ne, zpět</button><button class="btn red" id="yes">Ano, začít znovu</button></div>`,(bg,close)=>{
+    $('#no',bg).onclick=close;
+    $('#yes',bg).onclick=()=>{state={name:'',results:{},sound:state.sound};save();close();showHome();askName();};
+  });
+}
+$('#homeBtn').onclick=showHome;
+$('#soundBtn').onclick=()=>{state.sound=!state.sound;save();updateTopbar();sfx('ok');};
+$('#newPlayer').onclick=askReset;
+
+showHome();
+if(!state.name&&!Object.keys(state.results).length)askName();
+</script>
+</body>
+</html>
